@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- pastille 7amra : tchouf ken el expert indisponible -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
+    <!--el lon mte3 el dakhel -->
+    <solid android:color="@color/rouge_indisponible" />
+    <!- 3 el 9yes mte3ha -->
+    <size android:width="14dp" android:height="14dp" />
+</shape>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--pastille khadhra : tchouf ken el expert disponible -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
+    <!-- lon mte3 el dakhel -->
+    <solid android:color="@color/vert_disponible" />
+    <!--el 9yes mte3ha -->
+    <size android:width="14dp" android:height="14dp" />
+</shape>
