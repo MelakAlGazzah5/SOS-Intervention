@@ -1,3 +1,6 @@
 <resources>
     <string name="app_name">SOSIntervention</string>
+    <!-- font l'ecran el principal -->
+    <string name="titre_annuaire">SOS Intervention</string>
+    <string name="filtre_disponibles">Afficher uniquement les disponibles</string>
 </resources>
