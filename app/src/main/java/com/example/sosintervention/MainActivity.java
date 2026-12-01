@@ -1,6 +1,7 @@
 package com.example.sosintervention;
 
 import android.os.Bundle;
+import android.widget.CompoundButton;
 import android.widget.ListView;
 import android.widget.TextView;
 
@@ -26,7 +27,8 @@ public class MainActivity extends AppCompatActivity {
     private TextView txtCompteur;
 
     @Override
-    protected void onCreate(Bundle savedInstanceState) {
+    protected void onCreate(Bundle savedInstanceState)
+    {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
@@ -50,6 +52,30 @@ public class MainActivity extends AppCompatActivity {
         listeExperts.setAdapter(adapter);
 
         // naffichiw 9addech men expert
+        mettreAJourCompteur();
+
+        // le filtre : kol ma l'utilisateur ycochi wala ydecochi el Switch
+        switchDisponibles.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(CompoundButton bouton, boolean estCoche) {
+                appliquerFiltre(estCoche);
+            }
+        });
+    }
+
+    // appliquerFiltre : t7adher el liste el jdida w tbadelha fi nafs el adapter
+    private void appliquerFiltre(boolean disponiblesSeulement) {
+        ArrayList<Expert> listeFiltree = new ArrayList<>();
+
+        // nfarzou men el liste el kamla
+        for (Expert expert : listeComplete) {
+            if (!disponiblesSeulement || expert.isEstDisponible()) {
+                listeFiltree.add(expert);
+            }
+        }
+
+        // nbadlou el contenu mte3 nafs el adapter (ma8ir new ExpertAdapter)
+        adapter.mettreAJour(listeFiltree);
         mettreAJourCompteur();
     }
 
