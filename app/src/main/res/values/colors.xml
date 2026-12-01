@@ -2,4 +2,9 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <!-- 1 alwen mte3 el application -->
+    <color name="vert_disponible">#4CAF50</color>
+    <color name="rouge_indisponible">#F44336</color>
+    <color name="gris_clair">#E0E0E0</color>
+    <color name="rouge_tarif">#D32F2F</color>
 </resources>

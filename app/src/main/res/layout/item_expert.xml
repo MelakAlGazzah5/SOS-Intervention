@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--layout mte3 ligne wa7da fel ListView : expert wa7ed -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/layoutItem"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:padding="12dp">
+
+    <!--icone de specialite -->
+    <ImageView
+        android:id="@+id/imgIcone"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:contentDescription="Icone specialite"
+        tools:src="@drawable/ic_plombier" />
+
+    <!--bloc fih el esm w el specialite (wa7da ta7t lokhra) -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:layout_marginStart="12dp"
+        android:orientation="vertical">
+
+        <!-- esm el expert b gras -->
+        <TextView
+            android:id="@+id/txtNom"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="@android:color/black"
+            tools:text="Ahmed Ben Salah" />
+
+        <!--  specialite -->
+        <TextView
+            android:id="@+id/txtSpecialite"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="14sp"
+            tools:text="Plombier" />
+    </LinearLayout>
+
+    <!-- tarif horaire -->
+    <TextView
+        android:id="@+id/txtTarif"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="12dp"
+        android:textSize="15sp"
+        android:textStyle="bold"
+        tools:text="45 DT/h" />
+
+    <!-- pastille : khadhra ken disponible, 7amra ken le -->
+    <View
+        android:id="@+id/viewPastille"
+        android:layout_width="14dp"
+        android:layout_height="14dp"
+        tools:background="@drawable/pastille_verte" />
+
+</LinearLayout>
