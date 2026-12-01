@@ -4,6 +4,6 @@
     android:shape="oval">
     <!--el lon mte3 el dakhel -->
     <solid android:color="@color/rouge_indisponible" />
-    <!- 3 el 9yes mte3ha -->
+    <!-- 3 el 9yes mte3ha -->
     <size android:width="14dp" android:height="14dp" />
 </shape>
