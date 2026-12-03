@@ -138,13 +138,33 @@ public class DetailActivity extends AppCompatActivity {
                 appeler();
             }
         });
+
+        // bouton Localiser
+        Button btnLocaliser = findViewById(R.id.btnLocaliser);
+        btnLocaliser.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                localiser();
+            }
+        });
     }
 
     // appeler : y7el el composeur b noumrou mte3 el expert (ma y3aytch wa7dou)
-    private void appeler() {
+    private void appeler()
+    {
         Intent intent = new Intent(Intent.ACTION_DIAL);
         intent.setData(Uri.parse("tel:" + telephone));
         lancerIntentImplicite(intent, "Aucune application téléphone disponible pour appeler cet expert.");
+    }
+
+    // localiser : y7el el carte 3la el position GPS mte3 el expert
+    private void localiser() {
+        // geo:lat,lng?q=lat,lng(Esm) : el carte tet7al 3al position w t7ott 3lamet b esm el expert
+        String coordonnees = latitude + "," + longitude;
+        Uri uri = Uri.parse("geo:" + coordonnees + "?q=" + coordonnees + "(" + Uri.encode(nom) + ")");
+
+        Intent intent = new Intent(Intent.ACTION_VIEW, uri);
+        lancerIntentImplicite(intent, "Aucune application de cartographie disponible pour localiser cet expert.");
     }
 
     // lancerIntentImplicite : nverifiw famma application 9bal startActivity, sinon Toast
