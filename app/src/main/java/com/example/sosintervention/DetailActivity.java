@@ -1,9 +1,13 @@
 package com.example.sosintervention;
 
 import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -60,6 +64,9 @@ public class DetailActivity extends AppCompatActivity {
 
         // n3abiw el fiche b les donnees
         afficherProfil();
+
+        // nrabtou les boutons b les actions mte3hom
+        configurerBoutons();
     }
 
     // recupererDonnees : na9raw les extras mte3 el Intent b les cles MG_
@@ -118,5 +125,34 @@ public class DetailActivity extends AppCompatActivity {
         txtTelephone.setText("Téléphone : " + telephone);
         txtEmail.setText("Email : " + email);
         txtPosition.setText("Position GPS : " + latitude + ", " + longitude);
+    }
+
+    // configurerBoutons : kol bouton w l'action mte3ou
+    private void configurerBoutons() {
+        Button btnAppeler = findViewById(R.id.btnAppeler);
+
+        // bouton Appeler
+        btnAppeler.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                appeler();
+            }
+        });
+    }
+
+    // appeler : y7el el composeur b noumrou mte3 el expert (ma y3aytch wa7dou)
+    private void appeler() {
+        Intent intent = new Intent(Intent.ACTION_DIAL);
+        intent.setData(Uri.parse("tel:" + telephone));
+        lancerIntentImplicite(intent, "Aucune application téléphone disponible pour appeler cet expert.");
+    }
+
+    // lancerIntentImplicite : nverifiw famma application 9bal startActivity, sinon Toast
+    private void lancerIntentImplicite(Intent intent, String messageErreur) {
+        if (intent.resolveActivity(getPackageManager()) != null) {
+            startActivity(intent);
+        } else {
+            Toast.makeText(this, messageErreur, Toast.LENGTH_LONG).show();
+        }
     }
 }
