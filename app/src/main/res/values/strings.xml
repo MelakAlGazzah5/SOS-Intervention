@@ -3,4 +3,9 @@
     <!-- font l'ecran el principal -->
     <string name="titre_annuaire">SOS Intervention</string>
     <string name="filtre_disponibles">Afficher uniquement les disponibles</string>
+    <!-- pour l'ecran detail -->
+    <string name="btn_appeler">Appeler</string>
+    <string name="btn_localiser">Localiser</string>
+    <string name="btn_devis">Demander un devis</string>
+
 </resources>

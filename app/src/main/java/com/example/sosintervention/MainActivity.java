@@ -5,6 +5,10 @@ import android.widget.CompoundButton;
 import android.widget.ListView;
 import android.widget.TextView;
 
+import android.content.Intent;
+import android.view.View;
+import android.widget.AdapterView;
+
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.SwitchCompat;
@@ -61,6 +65,41 @@ public class MainActivity extends AppCompatActivity {
                 appliquerFiltre(estCoche);
             }
         });
+        // clic 3la ligne :el fiche expert
+        listeExperts.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+            @Override
+            public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
+                ouvrirDetail(position);
+            }
+        });
+    }
+    // ouvrirDetail : Intent explicite de DetailActivity m3a les infos mte3  de l expert
+    private void ouvrirDetail(int position) {
+        // nakhdhou el expert men el adapter (el liste el affichee, ba3d el filtre)
+        Expert expert = adapter.getItem(position);
+        if (expert == null) {
+            return;
+        }
+
+        // Intent explicite : nesamiw l classe cible bedhabt
+        Intent intent = new Intent(this, DetailActivity.class);
+
+        // nb3athou kol les attributs mte3 el expert
+        intent.putExtra(DetailActivity.MG_EXPERT_NOM, expert.getNom());
+        intent.putExtra(DetailActivity.MG_EXPERT_SPECIALITE, expert.getSpecialite());
+        intent.putExtra(DetailActivity.MG_EXPERT_TARIF, expert.getTarifHoraire());
+        intent.putExtra(DetailActivity.MG_EXPERT_TELEPHONE, expert.getTelephone());
+        intent.putExtra(DetailActivity.MG_EXPERT_EMAIL, expert.getEmail());
+        intent.putExtra(DetailActivity.MG_EXPERT_LATITUDE, expert.getLatitude());
+        intent.putExtra(DetailActivity.MG_EXPERT_LONGITUDE, expert.getLongitude());
+        intent.putExtra(DetailActivity.MG_EXPERT_DISPONIBLE, expert.isEstDisponible());
+        intent.putExtra(DetailActivity.MG_EXPERT_ICONE, expert.getIconeResId());
+
+        // rang fel liste el affichee (position tebda men 0, donc +1) w el total
+        intent.putExtra(DetailActivity.MG_EXPERT_POSITION, position + 1);
+        intent.putExtra(DetailActivity.MG_EXPERT_TOTAL, adapter.getCount());
+
+        startActivity(intent);
     }
 
     // appliquerFiltre : t7adher el liste el jdida w tbadelha fi nafs el adapter
