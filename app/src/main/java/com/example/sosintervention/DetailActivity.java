@@ -34,6 +34,9 @@ public class DetailActivity extends AppCompatActivity {
     public static final String MG_EXPERT_POSITION = "MG_EXPERT_POSITION";
     public static final String MG_EXPERT_TOTAL = "MG_EXPERT_TOTAL";
 
+    // el signature : el message mte3 el devis lezem youfa b esmi w la9bi
+    private static final String SIGNATURE = "Melak Gazzah";
+
     // les donnees mte3 el expert : n5abiwhom bech nesta3mlouhom ba3d fel boutons
     private String nom;
     private String specialite;
@@ -129,9 +132,8 @@ public class DetailActivity extends AppCompatActivity {
 
     // configurerBoutons : kol bouton w l'action mte3ou
     private void configurerBoutons() {
-        Button btnAppeler = findViewById(R.id.btnAppeler);
-
         // bouton Appeler
+        Button btnAppeler = findViewById(R.id.btnAppeler);
         btnAppeler.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -147,11 +149,19 @@ public class DetailActivity extends AppCompatActivity {
                 localiser();
             }
         });
+
+        // bouton Demander un devis
+        Button btnDevis = findViewById(R.id.btnDevis);
+        btnDevis.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                demanderDevis();
+            }
+        });
     }
 
     // appeler : y7el el composeur b noumrou mte3 el expert (ma y3aytch wa7dou)
-    private void appeler()
-    {
+    private void appeler() {
         Intent intent = new Intent(Intent.ACTION_DIAL);
         intent.setData(Uri.parse("tel:" + telephone));
         lancerIntentImplicite(intent, "Aucune application téléphone disponible pour appeler cet expert.");
@@ -165,6 +175,43 @@ public class DetailActivity extends AppCompatActivity {
 
         Intent intent = new Intent(Intent.ACTION_VIEW, uri);
         lancerIntentImplicite(intent, "Aucune application de cartographie disponible pour localiser cet expert.");
+    }
+
+    // demanderDevis : y7el el email (wala SMS ken ma famech email) b message jehez
+    private void demanderDevis() {
+        String objet = "Demande de devis - " + specialite + " (" + nom + ")";
+        String message = construireMessageDevis();
+
+        // 1) Email : ACTION_SENDTO b mailto (el destinataire, l'objet w el message)
+        Intent intentEmail = new Intent(Intent.ACTION_SENDTO);
+        intentEmail.setData(Uri.parse("mailto:" + email
+                + "?subject=" + Uri.encode(objet)
+                + "&body=" + Uri.encode(message)));
+        intentEmail.putExtra(Intent.EXTRA_EMAIL, new String[]{email});
+        intentEmail.putExtra(Intent.EXTRA_SUBJECT, objet);
+        intentEmail.putExtra(Intent.EXTRA_TEXT, message);
+
+        if (intentEmail.resolveActivity(getPackageManager()) != null) {
+            startActivity(intentEmail);
+            return;
+        }
+
+        // 2) ma famech email : n9oulou lel utilisateur w njarbou SMS
+        Toast.makeText(this, "Aucune application email : ouverture des SMS.", Toast.LENGTH_SHORT).show();
+
+        Intent intentSms = new Intent(Intent.ACTION_SENDTO, Uri.parse("smsto:" + telephone));
+        intentSms.putExtra("sms_body", objet + "\n\n" + message);
+        lancerIntentImplicite(intentSms, "Aucune application email ou SMS disponible pour demander un devis.");
+    }
+
+    // construireMessageDevis : el message fih esm w specialite mte3 el expert, w youfa b el signature
+    private String construireMessageDevis() {
+        return "Bonjour " + nom + ",\n\n"
+                + "J'ai besoin de vos services de " + specialite
+                + " pour une intervention urgente à domicile.\n"
+                + "Pourriez-vous m'envoyer un devis (tarif, disponibilité et délai d'intervention) ?\n\n"
+                + "Cordialement,\n"
+                + SIGNATURE;
     }
 
     // lancerIntentImplicite : nverifiw famma application 9bal startActivity, sinon Toast
