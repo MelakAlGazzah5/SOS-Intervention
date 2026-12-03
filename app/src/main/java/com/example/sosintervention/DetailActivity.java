@@ -9,6 +9,18 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 public class DetailActivity extends AppCompatActivity {
+    // les cles mte3 les putExtra
+    public static final String MG_EXPERT_NOM = "MG_EXPERT_NOM";
+    public static final String MG_EXPERT_SPECIALITE = "MG_EXPERT_SPECIALITE";
+    public static final String MG_EXPERT_TARIF = "MG_EXPERT_TARIF";
+    public static final String MG_EXPERT_TELEPHONE = "MG_EXPERT_TELEPHONE";
+    public static final String MG_EXPERT_EMAIL = "MG_EXPERT_EMAIL";
+    public static final String MG_EXPERT_LATITUDE = "MG_EXPERT_LATITUDE";
+    public static final String MG_EXPERT_LONGITUDE = "MG_EXPERT_LONGITUDE";
+    public static final String MG_EXPERT_DISPONIBLE = "MG_EXPERT_DISPONIBLE";
+    public static final String MG_EXPERT_ICONE = "MG_EXPERT_ICONE";
+    public static final String MG_EXPERT_POSITION = "MG_EXPERT_POSITION";
+    public static final String MG_EXPERT_TOTAL = "MG_EXPERT_TOTAL";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
